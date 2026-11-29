@@ -14,8 +14,6 @@ local config = function()
 	vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { noremap = true, silent = true })
 	vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist, { noremap = true, silent = true })
 
-	local mason = require("mason")
-	local mason_lspconfig = require("mason-lspconfig")
 	local navic = require("nvim-navic")
 
 	-- Use LspAttach autocmd (recommended pattern for Neovim 0.11+)
@@ -73,9 +71,6 @@ local config = function()
 		opts.border = opts.border or "rounded"
 		return orig_util_open_floating_preview(contents, syntax, opts, ...)
 	end
-
-	mason.setup()
-	mason_lspconfig.setup()
 end
 
 return {

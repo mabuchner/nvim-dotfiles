@@ -56,15 +56,23 @@ local config = function()
         },
     })
 
+    -- Mason-installed tools for the sources above, listed explicitly.
+    -- Not managed by Mason (install them yourself): cmake_format, cppcheck, scalafmt.
+    -- `spell` is built into none-ls and needs no external tool.
     mason_null_ls.setup({
-        ensure_installed = nil,
-        automatic_installation = {
-            exclude = {
-                "cmake_format",
-                "cppcheck",
-                "scalafmt",
-            },
+        ensure_installed = {
+            "gitlint",
+            "goimports",
+            "markdownlint",
+            "prettier",
+            "pylint",
+            "shellcheck",
+            "shellharden",
+            "shfmt",
+            "vint",
+            "write_good",
         },
+        automatic_installation = false,
         automatic_setup = false,
     })
 

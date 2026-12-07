@@ -18,14 +18,16 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("clang-format", { clear = true }),
-    pattern = { "c", "cpp", "cs", "javascript", "objc", "objcpp" },
-    callback = function()
-        vim.keymap.set("n", "<C-K>", ":py3file /usr/local/opt/llvm/share/clang/clang-format.py<cr>", { buffer = true, noremap = true })
-        vim.keymap.set("i", "<C-K>", "<c-o>:py3file /usr/local/opt/llvm/share/clang/clang-format.py<cr>", { buffer = true, noremap = true })
-    end,
-})
+-- Commented out: hardcoded Intel Homebrew path (/usr/local/opt/llvm/...),
+-- <C-K> collides with LSP signature help (<C-k>), and clangd handles formatting via <space>f.
+-- vim.api.nvim_create_autocmd("FileType", {
+--     group = vim.api.nvim_create_augroup("clang-format", { clear = true }),
+--     pattern = { "c", "cpp", "cs", "javascript", "objc", "objcpp" },
+--     callback = function()
+--         vim.keymap.set("n", "<C-K>", ":py3file /usr/local/opt/llvm/share/clang/clang-format.py<cr>", { buffer = true, noremap = true })
+--         vim.keymap.set("i", "<C-K>", "<c-o>:py3file /usr/local/opt/llvm/share/clang/clang-format.py<cr>", { buffer = true, noremap = true })
+--     end,
+-- })
 
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("make", { clear = true }),

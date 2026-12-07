@@ -30,7 +30,7 @@ end
 return {
     {
         "scalameta/nvim-metals",
-        ft = "scala",
+        ft = { "scala", "sbt" },
         config = config,
         dependencies = {
             "nvim-lua/plenary.nvim",

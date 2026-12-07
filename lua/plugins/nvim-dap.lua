@@ -74,58 +74,68 @@ local config = function()
     vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DapBreakpoint", linehl = "", numhl = "" })
     vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint", linehl = "", numhl = "" })
     vim.fn.sign_define("DapStopped", { text = "", texthl = "DapStopped", linehl = "", numhl = "" })
+end
 
-    -- Debugger keymaps
-    local dap_continue = function()
-        -- Try to load '.vscode/launch.json', which can be used to configure the debugger
-        if vim.fn.filereadable(".vscode/launch.json") then
-            require("dap.ext.vscode").load_launchjs(nil, { lldb = { "c", "cpp", "rust" } })
-        end
-        require("dap").continue()
+local dap_continue = function()
+    -- Try to load '.vscode/launch.json', which can be used to configure the debugger
+    if vim.fn.filereadable(".vscode/launch.json") then
+        require("dap.ext.vscode").load_launchjs(nil, { lldb = { "c", "cpp", "rust" } })
     end
+    require("dap").continue()
+end
 
-    local dap_set_conditional_breakpoint = function()
-        vim.ui.input({ prompt = "Breakpoint condition: " }, function(input)
-            if input == nil then return end
-            require("dap").set_breakpoint(input)
-        end)
-    end
+local dap_set_conditional_breakpoint = function()
+    vim.ui.input({ prompt = "Breakpoint condition: " }, function(input)
+        if input == nil then return end
+        require("dap").set_breakpoint(input)
+    end)
+end
 
-    local dap_set_log_point = function()
-        vim.ui.input({ prompt = "Log point message: " }, function(input)
-            if input == nil then return end
-            require("dap").set_breakpoint(nil, nil, input)
-        end)
-    end
-
-    vim.keymap.set("n", "<F5>", dap_continue)
-    vim.keymap.set("n", "<F10>", function() dap.step_over() end)
-    vim.keymap.set("n", "<F11>", function() dap.step_into() end)
-    vim.keymap.set("n", "<F12>", function() dap.step_out() end)
-    vim.keymap.set("n", "<space>b", function() dap.toggle_breakpoint() end)
-    vim.keymap.set("n", "<space>B", dap_set_conditional_breakpoint)
-    vim.keymap.set("n", "<space>lp", dap_set_log_point)
-    vim.keymap.set("n", "<space>dr", function() dap.repl.open() end)
-    vim.keymap.set("n", "<space>dl", function() dap.run_last() end)
-    vim.keymap.set("n", "<M-k>", function() dapui.eval() end)
-    vim.keymap.set("v", "<M-k>", function() dapui.eval() end)
-    vim.keymap.set("n", "<space>df", function() require("jdtls").test_class() end)
-    vim.keymap.set("n", "<space>dn", function() require("jdtls").test_nearest_method() end)
+local dap_set_log_point = function()
+    vim.ui.input({ prompt = "Log point message: " }, function(input)
+        if input == nil then return end
+        require("dap").set_breakpoint(nil, nil, input)
+    end)
 end
 
 return {
     {
         "mfussenegger/nvim-dap",
+        lazy = true,
+        cmd = {
+            "DapContinue",
+            "DapToggleBreakpoint",
+            "DapTerminate",
+        },
+        keys = {
+            { "<F5>", dap_continue },
+            { "<F10>", function() require("dap").step_over() end },
+            { "<F11>", function() require("dap").step_into() end },
+            { "<F12>", function() require("dap").step_out() end },
+            { "<space>b", function() require("dap").toggle_breakpoint() end },
+            { "<space>B", dap_set_conditional_breakpoint },
+            { "<space>lp", dap_set_log_point },
+            { "<space>dr", function() require("dap").repl.open() end },
+            { "<space>dl", function() require("dap").run_last() end },
+            { "<M-k>", function() require("dapui").eval() end, mode = { "n", "v" } },
+            { "<space>df", function() require("jdtls").test_class() end },
+            { "<space>dn", function() require("jdtls").test_nearest_method() end },
+        },
+        dependencies = {
+            "leoluz/nvim-dap-go",
+        },
         config = config,
     },
     {
         "rcarriga/nvim-dap-ui",
+        lazy = true,
         dependencies = {
             "mfussenegger/nvim-dap",
-            "nvim-neotest/nvim-nio"
-        }
+            "nvim-neotest/nvim-nio",
+        },
     },
     {
-        "theHamsta/nvim-dap-virtual-text"
+        "theHamsta/nvim-dap-virtual-text",
+        lazy = true,
     },
 }

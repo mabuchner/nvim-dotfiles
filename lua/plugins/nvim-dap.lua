@@ -79,16 +79,27 @@ end
 return {
     {
         "mfussenegger/nvim-dap",
+        lazy = true,
+        cmd = {
+            "DapContinue",
+            "DapToggleBreakpoint",
+            "DapTerminate",
+        },
+        dependencies = {
+            "leoluz/nvim-dap-go",
+        },
         config = config,
     },
     {
         "rcarriga/nvim-dap-ui",
+        lazy = true,
         dependencies = {
             "mfussenegger/nvim-dap",
-            "nvim-neotest/nvim-nio"
-        }
+            "nvim-neotest/nvim-nio",
+        },
     },
     {
-        "theHamsta/nvim-dap-virtual-text"
+        "theHamsta/nvim-dap-virtual-text",
+        lazy = true,
     },
 }

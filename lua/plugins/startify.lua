@@ -11,7 +11,7 @@ return {
         }
 
         vim.g.startify_bookmarks = {
-            { c = "~/.config/nvim/init.vim" },
+            { c = "~/.config/nvim/init.lua" },
             { v = "~/devel/visionlib" },
             { u = "~/UnityProjects/vlUnitySDK-example" },
         }

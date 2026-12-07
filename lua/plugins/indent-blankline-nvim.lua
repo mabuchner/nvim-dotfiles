@@ -2,7 +2,9 @@
 return {
 	"lukas-reineke/indent-blankline.nvim",
 	main = "ibl",
-	exclude = {
-		"markdown",
+	opts = {
+		exclude = {
+			filetypes = { "markdown" },
+		},
 	},
 }

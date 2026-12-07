@@ -1,25 +1,3 @@
-vim.keymap.set("n", "<leader>ff", ":Telescope find_files<cr>", { noremap = true })
---vim.keymap.set("n", "<leader>fg", ":Telescope live_grep<cr>", { noremap = true })
-vim.keymap.set("n", "<leader>fg", ":Telescope live_grep_args<cr>", { noremap = true })
-vim.keymap.set("v", "<leader>fg", '"zy<esc>:Telescope live_grep_raw default_text=<c-r>z<cr>', { noremap = true, silent = true })
-vim.keymap.set("n", "<leader>fb", ":Telescope buffers<cr>", { noremap = true })
-vim.keymap.set("n", "<leader>fh", ":Telescope help_tags<cr>", { noremap = true })
-vim.keymap.set("n", "<leader>f*", ":Telescope grep_string<cr>", { noremap = true })
-
-vim.keymap.set("n", "<leader>fk", function()
-    require("telescope.builtin").keymaps()
-end)
-
-vim.keymap.set("n", "<leader>fn", function()
-    -- require('telescope.builtin').lsp_document_symbols({ symbols = 'function' })
-    require('telescope.builtin').lsp_document_symbols()
-end)
-
-vim.keymap.set("n", "<leader>fs", function()
-    require('telescope.builtin').lsp_document_symbols()
-end)
-
-
 local config = function()
     local telescope = require("telescope")
 
@@ -42,13 +20,30 @@ local config = function()
 
     telescope.load_extension("fzf")
     telescope.load_extension("live_grep_args")
-    telescope.load_extension("notify")
+    pcall(telescope.load_extension, "notify")
 end
 
 return {
     {
         "nvim-telescope/telescope.nvim",
         cmd = "Telescope",
+        keys = {
+            { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+            { "<leader>fg", "<cmd>Telescope live_grep_args<cr>", desc = "Live grep (args)" },
+            {
+                "<leader>fg",
+                function()
+                    require("telescope-live-grep-args.shortcuts").grep_visual_selection()
+                end,
+                mode = "v",
+                desc = "Live grep visual selection",
+            },
+            { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Find buffers" },
+            { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
+            { "<leader>f*", "<cmd>Telescope grep_string<cr>", desc = "Grep string under cursor" },
+            { "<leader>fk", function() require("telescope.builtin").keymaps() end, desc = "Keymaps" },
+            { "<leader>fs", function() require("telescope.builtin").lsp_document_symbols() end, desc = "Document symbols" },
+        },
         config = config,
         dependencies = {
             "nvim-lua/plenary.nvim",

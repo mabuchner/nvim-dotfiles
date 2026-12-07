@@ -23,7 +23,7 @@ return {
     {
         "rcarriga/nvim-notify",
         event = "VeryLazy",
-        init = function()
+        config = function()
             local notify = require("notify")
 
             notify.setup({

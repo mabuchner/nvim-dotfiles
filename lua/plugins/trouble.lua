@@ -1,22 +1,19 @@
 -- List for diagnostics
-
-local init = function()
-    require("trouble").setup({
-        auto_preview = false, -- Do not directly jump to location of diagnostics
-    })
-
-    vim.keymap.set("n", "<leader>xx", "<cmd>Trouble<cr>",                          { silent = true, noremap = true })
-    vim.keymap.set("n", "<leader>xw", "<cmd>Trouble workspace_diagnostics<cr>",   { silent = true, noremap = true })
-    vim.keymap.set("n", "<leader>xd", "<cmd>Trouble document_diagnostics<cr>",    { silent = true, noremap = true })
-    vim.keymap.set("n", "<leader>xl", "<cmd>Trouble loclist<cr>",                 { silent = true, noremap = true })
-    vim.keymap.set("n", "<leader>xq", "<cmd>Trouble quickfix<cr>",                { silent = true, noremap = true })
-    vim.keymap.set("n", "gR",         "<cmd>Trouble lsp_references<cr>",          { silent = true, noremap = true })
-end
-
 return {
     {
         "folke/trouble.nvim",
-        init = init,
+        cmd = "Trouble",
+        opts = {
+            auto_preview = false, -- Do not directly jump to location of diagnostics
+        },
+        keys = {
+            { "<leader>xx", "<cmd>Trouble<cr>", desc = "Trouble" },
+            { "<leader>xw", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
+            { "<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
+            { "<leader>xl", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
+            { "<leader>xq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
+            { "gR", "<cmd>Trouble lsp_references toggle<cr>", desc = "LSP References (Trouble)" },
+        },
         dependencies = {
             "nvim-tree/nvim-web-devicons",
         },

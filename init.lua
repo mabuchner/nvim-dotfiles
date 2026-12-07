@@ -102,6 +102,7 @@ require("lsp")
 require("config.lazy")
 
 vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("treesitter-setup", { clear = true }),
 	pattern = {
 		"bash",
 		"bibtex",
@@ -156,13 +157,15 @@ vim.api.nvim_create_autocmd("FileType", {
 		"yaml",
 		"zsh",
 	},
-	callback = function()
+	callback = function(ev)
 		-- syntax highlighting, provided by Neovim
-		vim.treesitter.start()
+		if not pcall(vim.treesitter.start, ev.buf) then
+			return
+		end
 		-- folds, provided by Neovim
 		vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 		-- vim.wo.foldmethod = "expr"
 		-- indentation, provided by nvim-treesitter
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 	end,
 })

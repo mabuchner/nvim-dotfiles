@@ -59,5 +59,6 @@
   "vim-translator": { "branch": "master", "commit": "48355f4531c494428d0ccc51bf57c2918be66d3c" },
   "vim-unimpaired": { "branch": "master", "commit": "db65482581a28e4ccf355be297f1864a4e66985c" },
   "vimtex": { "branch": "master", "commit": "42873e106035627818982e739faf124a660d84d8" },
-  "virt-column.nvim": { "branch": "master", "commit": "b87e3e0864211a32724a2ebf3be37e24e9e2fa99" }
+  "virt-column.nvim": { "branch": "master", "commit": "b87e3e0864211a32724a2ebf3be37e24e9e2fa99" },
+  "zdiff.nvim": { "branch": "main", "commit": "2fed32c25c99be11b743f5c984f482e974d8ecf8" }
 }

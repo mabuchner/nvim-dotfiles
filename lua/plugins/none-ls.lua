@@ -1,7 +1,5 @@
-local config = function()
+local null_ls_config = function()
     local null_ls = require("null-ls")
-
-    local mason_null_ls = require("mason-null-ls")
 
     null_ls.setup({
         debounce = 1000,
@@ -56,25 +54,14 @@ local config = function()
         },
     })
 
-    -- Mason-installed tools for the sources above, listed explicitly.
-    -- Not managed by Mason (install them yourself): cmake_format, cppcheck, scalafmt.
-    -- `spell` is built into none-ls and needs no external tool.
-    mason_null_ls.setup({
-        ensure_installed = {
-            "gitlint",
-            "goimports",
-            "markdownlint",
-            "prettier",
-            "pylint",
-            "shellcheck",
-            "shellharden",
-            "shfmt",
-            "vint",
-            "write_good",
-        },
-        automatic_installation = false,
-        automatic_setup = false,
-    })
+    -- Attach none-ls to buffers that were already opened before VeryLazy fired.
+    local client = require("null-ls.client")
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_loaded(buf) then
+            client.try_add(buf)
+        end
+    end
+end
 
     --[[
 mason_null_ls.setup()
@@ -143,24 +130,45 @@ mason_null_ls.setup_handlers({
 
 null_ls.setup()
 --]]
-end
 
 return {
     {
         "nvimtools/none-ls.nvim",
+        event = "VeryLazy",
+        cmd = { "NullLsInfo", "NullLsLog" },
         dependencies = {
             "nvim-lua/plenary.nvim",
             "gbprod/none-ls-shellcheck.nvim",
             "nvimtools/none-ls-extras.nvim",
         },
+        config = null_ls_config,
     },
     {
         "jay-babu/mason-null-ls.nvim",
-        event = { "BufReadPre", "BufNewFile" },
+        event = "VeryLazy",
+        cmd = { "NullLsInstall", "NullLsUninstall" },
         dependencies = {
             "mason-org/mason.nvim",
             "nvimtools/none-ls.nvim",
         },
-        config = config,
+        -- Mason-installed tools for the sources above, listed explicitly.
+        -- Not managed by Mason (install them yourself): cmake_format, cppcheck, scalafmt.
+        -- `spell` is built into none-ls and needs no external tool.
+        opts = {
+            ensure_installed = {
+                "gitlint",
+                "goimports",
+                "markdownlint",
+                "prettier",
+                "pylint",
+                "shellcheck",
+                "shellharden",
+                "shfmt",
+                "vint",
+                "write_good",
+            },
+            automatic_installation = false,
+            automatic_setup = false,
+        },
     },
 }

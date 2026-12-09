@@ -1,3 +1,7 @@
+if vim.loader then
+  vim.loader.enable()
+end
+
 local g = vim.g
 local opt = vim.opt
 

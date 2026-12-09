@@ -1,6 +1,7 @@
 return {
     {
         'stevearc/oil.nvim',
+        lazy = false,
         opts = {
             default_file_explorer = true,
             columns = {
@@ -14,11 +15,16 @@ return {
             }
 
         },
-        dependencies = { "nvim-tree/nvim-web-devicons" },
     },
     {
         "nvim-neo-tree/neo-tree.nvim",
         branch = "v3.x",
+        cmd = "Neotree",
+        keys = {
+            { "<leader>ef", "<Cmd>Neotree toggle<CR>", desc = "Neo-tree files" },
+            { "<leader>eg", "<Cmd>Neotree git_status toggle<CR>", desc = "Neo-tree git status" },
+            { "<leader>es", "<Cmd>Neotree document_symbols toggle<CR>", desc = "Neo-tree symbols" },
+        },
         dependencies = {
             "nvim-lua/plenary.nvim",
             "nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
@@ -90,9 +96,6 @@ return {
                     hijack_netrw_behavior = "disabled",
                 }
             })
-            vim.keymap.set("n", "<leader>ef", "<Cmd>Neotree toggle<CR>")
-            vim.keymap.set("n", "<leader>eg", "<Cmd>Neotree git_status toggle<CR>")
-            vim.keymap.set("n", "<leader>es", "<Cmd>Neotree document_symbols toggle<CR>")
         end,
     }
 }

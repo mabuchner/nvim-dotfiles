@@ -2,6 +2,8 @@ return {
     "utilyre/barbecue.nvim",
     name = "barbecue",
     version = "*",
+    event = { "BufReadPost", "BufNewFile" },
+    cmd = "Barbecue",
     dependencies = {
         "SmiteshP/nvim-navic",
         "nvim-tree/nvim-web-devicons",

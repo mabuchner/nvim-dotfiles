@@ -170,6 +170,7 @@ end
 return {
     {
         "hrsh7th/nvim-cmp",
+        event = { "InsertEnter", "CmdlineEnter" },
         config = config,
         dependencies = {
             "L3MON4D3/LuaSnip",
@@ -187,6 +188,7 @@ return {
     },
     {
         "L3MON4D3/LuaSnip",
+        lazy = true,
         version = "v2.*",
         build = "make install_jsregexp",
         config = function()

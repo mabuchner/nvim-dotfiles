@@ -1,4 +1,7 @@
 return {
     -- Git
-    "tpope/vim-fugitive",
+    {
+        "tpope/vim-fugitive",
+        event = "VeryLazy",
+    },
 }

@@ -1,7 +1,12 @@
 return {
+    {
+        "nvim-tree/nvim-web-devicons",
+        lazy = true,
+    },
     -- Thin colorcolumn
     {
         "lukas-reineke/virt-column.nvim",
+        event = { "BufReadPost", "BufNewFile" },
         config = true,
     },
     -- UI for vim.ui.select and vim.ui.input hooks
@@ -69,6 +74,7 @@ return {
     },
     {
         "kosayoda/nvim-lightbulb",
+        event = "LspAttach",
         opts = { autocmd = { enabled = true } },
     },
 }
